@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gastos — Viagem Camaçari</title>
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafb;
+      --border: #dfe6e9;
+      --border-strong: #c8d3d8;
+      --text: #102a2e;
+      --text-muted: #52686d;
+      --text-light: #7c9095;
+      --primary: #0f766e;
+      --primary-hover: #0d625c;
+      --primary-soft: #ccfbf1;
+      --primary-soft-text: #115e59;
+      --success: #047857;
+      --success-soft: #d1fae5;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #0369a1;
+      --info-soft: #e0f2fe;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(16, 42, 46, 0.05);
+      --shadow-lg: 0 12px 32px rgba(16, 42, 46, 0.16);
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    button:hover, .btn:hover { background: var(--surface-alt); border-color: var(--border-strong); }
+    button:active, .btn:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: #99f6e4;
+      color: var(--primary-soft-text);
+    }
+    .btn-soft:hover { background: #b2f5ea; }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: #fecaca; }
+
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+    .btn-icon {
+      padding: 7px;
+      min-width: 34px;
+      min-height: 34px;
+    }
+
+    /* Inputs */
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.13);
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .app-header {
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .trip-info {
+      flex: 1;
+      min-width: 240px;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .inline-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 2px 6px;
+      margin: -2px -6px;
+      border-radius: 8px;
+      width: auto;
+      min-width: 210px;
+      max-width: 100%;
+    }
+    .inline-title:hover { border-color: var(--border); background: var(--surface-alt); }
+    .inline-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 2px 6px;
+      margin: 2px -6px 0;
+      border-radius: 8px;
+      max-width: 440px;
+    }
+    .inline-subtitle:hover { border-color: var(--border); background: var(--surface-alt); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editing-as {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 8px;
+    }
+    .editing-as select {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      width: auto;
+      box-shadow: none;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .status-badge.synced { background: var(--success-soft); border-color: #a7f3d0; color: var(--success); }
+    .status-badge.synced .status-dot { background: var(--success); }
+    .status-badge.saving { background: var(--warning-soft); border-color: #fde68a; color: var(--warning); }
+    .status-badge.saving .status-dot { background: var(--warning); }
+    .status-badge.error { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
+    .status-badge.error .status-dot { background: var(--danger); }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi-box.highlight {
+      background: var(--primary-soft);
+      border-color: #99f6e4;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .kpi-box.highlight .kpi-label { color: var(--primary-soft-text); }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 3px;
+      letter-spacing: -0.01em;
+    }
+    .kpi-box.highlight .kpi-value { color: var(--primary-soft-text); }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-light);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: max-content;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Banner */
+    .banner {
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Filters */
+    .toolbar {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top-left-radius: var(--radius);
+      border-top-right-radius: var(--radius);
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      gap: 8px;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Desktop Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 8px 8px;
+      border-bottom: 1px solid #eef2f4;
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: #f9fbfc; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .cell-input {
+      background: transparent;
+      border-color: transparent;
+      padding: 6px 8px;
+      font-size: 13.5px;
+    }
+    .cell-input:hover { background: #fff; border-color: var(--border); }
+    .cell-amount {
+      text-align: right;
+      font-weight: 700;
+      background: var(--surface-alt);
+      border-color: var(--border);
+      min-width: 108px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .status-pill.s-acotar { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .status-pill.s-cotando { background: var(--warning-soft); color: var(--warning); border-color: #fcd34d; }
+    .status-pill.s-confirmado { background: var(--info-soft); color: var(--info); border-color: #bae6fd; }
+    .status-pill.s-pago { background: var(--success-soft); color: var(--success); border-color: #6ee7b7; }
+
+    .split-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .split-chip.custom {
+      background: var(--primary-soft);
+      border-color: #5eead4;
+      color: var(--primary-soft-text);
+    }
+
+    /* Mobile Cards */
+    .mobile-list { display: none; }
+    .expense-card {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .expense-card:last-child { border-bottom: none; }
+    .ec-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ec-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ec-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Footer bar */
+    .table-footer {
+      padding: 13px 16px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .totals-group { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+
+    /* Pivot & Chart */
+    .section-pad { padding: 18px 20px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .section-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .section-head p { margin: 3px 0 0; font-size: 13px; color: var(--text-muted); }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 7px;
+    }
+    .segmented button.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .bar-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+      gap: 12px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: #e9eff1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #14b8a6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Settlement */
+    .settlement-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 14px;
+    }
+    .transfer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-receive { background: var(--success-soft); color: var(--success); }
+    .badge-pay { background: var(--danger-soft); color: var(--danger); }
+    .badge-ok { background: var(--primary-soft); color: var(--primary-soft-text); }
+    .badge-neutral { background: #eef2f4; color: var(--text-muted); }
+
+    /* Personalizar */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .list-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .inline-add {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 42, 46, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+    .modal {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-sm { max-width: 390px; }
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+    .hint-warn {
+      background: var(--warning-soft);
+      border-color: #fde68a;
+      color: #78350f;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #102a2e;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-row { grid-template-columns: 1fr 1fr; }
+      .filter-row .search-box { grid-column: 1 / -1; }
+      .settlement-grid { grid-template-columns: 1fr; }
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .desktop-table { display: none; }
+      .mobile-list { display: block; }
+      .app-header { padding: 14px; }
+      .inline-title { font-size: 20px; }
+      .kpi-value { font-size: 17px; }
+      .section-pad { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Banner de conflito quando abrir link #d=... com dados locais diferentes -->
+    <div id="linkConflictBanner" class="banner hidden" role="alert">
+      <div>
+        <strong>Link compartilhado detectado!</strong>
+        Os dados neste link são diferentes dos que estão salvos neste navegador.
+      </div>
+      <div class="banner-actions">
+        <button id="btnLoadFromLink" class="btn-primary btn-sm">Carregar dados do link</button>
+        <button id="btnKeepLocal" class="btn-sm">Manter meus dados locais</button>
+      </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header class="card app-header">
+      <div class="header-top">
+        <div class="trip-info">
+          <div class="title-row">
+            <input id="headerTitle" class="inline-title" type="text" aria-label="Título da viagem" />
+            <span id="syncBadge" class="status-badge" title="Status de salvamento e sincronização">
+              <span class="status-dot"></span>
+              <span id="syncBadgeText">Modo Link Local</span>
+            </span>
+          </div>
+          <input id="headerPeriod" class="inline-subtitle" type="text" aria-label="Período da viagem" />
+        </div>
+
+        <div class="header-actions">
+          <div class="editing-as" title="Identifica quem fez a última edição no modo nuvem">
+            <span>Editando como:</span>
+            <select id="editingAsSelect" aria-label="Editando como"></select>
+          </div>
+          <button id="btnAddTop" class="btn-soft">+ Gasto</button>
+          <button id="btnShareModal" class="btn-primary">Compartilhar Link</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Total Geral</div>
+          <div id="kpiTotal" class="kpi-value tabular">R$ 0,00</div>
+          <div class="kpi-sub">Soma de todos os itens</div>
+        </div>
+        <div class="kpi-box highlight">
+          <div class="kpi-label">Cota Média p/ Pagante</div>
+          <div id="kpiAverage" class="kpi-value tabular">R$ 0,00</div>
+          <div id="kpiPayersSub" class="kpi-sub">4 pagantes</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total Já Informado / Pago</div>
+          <div id="kpiAssigned" class="kpi-value tabular">R$ 0,00</div>
+          <div class="kpi-sub">Com "Pago por" definido</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Itens Preenchidos</div>
+          <div id="kpiFilled" class="kpi-value tabular">0 de 8</div>
+          <div id="kpiLastUpdate" class="kpi-sub">Salvo localmente</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Abas -->
+    <nav class="tabs" aria-label="Navegação principal">
+      <button class="tab-btn active" data-tab="gastos">Gastos</button>
+      <button class="tab-btn" data-tab="dinamica">Tabela Dinâmica</button>
+      <button class="tab-btn" data-tab="acerto">Acerto entre Pagantes</button>
+      <button class="tab-btn" data-tab="personalizar">Personalizar</button>
+    </nav>
+
+    <!-- ABA 1: GASTOS -->
+    <section id="tab-gastos" class="card tab-panel">
+      <div class="toolbar">
+        <div class="filter-row">
+          <input id="fSearch" class="search-box" type="text" placeholder="Buscar descrição, categoria ou obs..." />
+          <select id="fCategory" aria-label="Filtrar por categoria"></select>
+          <select id="fPayer" aria-label="Filtrar por quem pagou"></select>
+          <select id="fStatus" aria-label="Filtrar por status">
+            <option value="">Status: Todos</option>
+            <option value="A cotar">A cotar</option>
+            <option value="Cotando">Cotando</option>
+            <option value="Confirmado">Confirmado</option>
+            <option value="Pago">Pago</option>
+          </select>
+          <select id="fSort" aria-label="Ordenar despesas">
+            <option value="default">Ordem: Padrão</option>
+            <option value="value_desc">Valor: Maior → menor</option>
+            <option value="category_asc">Categoria: A → Z</option>
+            <option value="status">Status</option>
+          </select>
+        </div>
+
+        <div class="toolbar-actions">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnAddExpense" class="btn-primary btn-sm">+ Adicionar gasto</button>
+            <button id="btnClearFilters" class="btn-sm hidden">Limpar filtros</button>
+          </div>
+          <span style="font-size:12px; color:var(--text-muted);">Dica: valores aceitam <code>1250,50</code> ou <code>1.250,50</code></span>
+        </div>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="table-wrap desktop-table">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:19%;">Descrição</th>
+              <th style="width:16%;">Categoria</th>
+              <th style="width:11%; text-align:right;">Valor (R$)</th>
+              <th style="width:12%;">Pago por</th>
+              <th style="width:10%;">Rateio</th>
+              <th style="width:11%;">Status</th>
+              <th style="width:17%;">Observações</th>
+              <th style="width:4%;"></th>
+            </tr>
+          </thead>
+          <tbody id="expensesTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div id="expensesMobile" class="mobile-list"></div>
+
+      <div id="expensesEmpty" class="empty hidden" style="margin:14px;">
+        Nenhum gasto encontrado para os filtros atuais.
+      </div>
+
+      <div class="table-footer">
+        <div class="totals-group">
+          <div>Subtotal filtrado (<span id="ftCount">0</span>): <strong id="ftSubtotal" class="tabular">R$ 0,00</strong></div>
+          <div>Total Geral: <strong id="ftTotal" class="tabular" style="color:var(--primary); font-size:16px;">R$ 0,00</strong></div>
+        </div>
+        <button id="btnShareFooter" class="btn-soft btn-sm">Compartilhar Link</button>
+      </div>
+    </section>
+
+    <!-- ABA 2: TABELA DINÂMICA -->
+    <section id="tab-dinamica" class="card section-pad tab-panel hidden">
+      <div class="section-head">
+        <div>
+          <h2>Tabela Dinâmica</h2>
+          <p>Agrupe e compare os gastos da viagem por diferentes perspectivas.</p>
+        </div>
+        <div class="segmented" role="tablist">
+          <button class="pivot-btn active" data-pivot="categoria">Por Categoria</button>
+          <button class="pivot-btn" data-pivot="pagante">Por Quem Pagou</button>
+          <button class="pivot-btn" data-pivot="status">Por Status</button>
+          <button class="pivot-btn" data-pivot="matriz">Matriz Categoria × Pagante</button>
+        </div>
+      </div>
+
+      <div id="pivotTableWrap" class="table-wrap"></div>
+
+      <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h3 style="margin:0; font-size:15px; font-weight:800;">Gráfico de distribuição</h3>
+          <span id="chartTotal" class="tabular" style="font-size:12.5px; color:var(--text-muted);">Total: R$ 0,00</span>
+        </div>
+        <div id="pivotChart" class="bar-list"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ACERTO ENTRE PAGANTES -->
+    <section id="tab-acerto" class="tab-panel hidden">
+      <div id="unassignedAlert" class="banner hidden"></div>
+
+      <div class="settlement-grid">
+        <div class="card section-pad">
+          <div class="section-head">
+            <div>
+              <h2>Saldo por Pagante</h2>
+              <p>Considera o rateio personalizado de cada item ("Todos" ou somente selecionados).</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pagante</th>
+                  <th class="text-right">Total Pago</th>
+                  <th class="text-right">Cota Devida</th>
+                  <th class="text-right">Saldo (Pago − Cota)</th>
+                  <th class="text-right">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="settlementTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card section-pad">
+          <div class="section-head">
+            <div>
+              <h2>Sugestão de transferências</h2>
+              <p>Mínimo de PIX para quitar o grupo.</p>
+            </div>
+          </div>
+          <div id="transfersList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: PERSONALIZAR -->
+    <section id="tab-personalizar" class="card section-pad tab-panel hidden">
+      <div class="section-head">
+        <div>
+          <h2>Personalizar Viagem</h2>
+          <p>Ajuste nome, datas, pagantes e categorias. Renomear atualiza os itens existentes automaticamente.</p>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;" class="settings-trip-grid">
+        <div>
+          <label class="field-label" for="setTripTitle">Título da viagem</label>
+          <input id="setTripTitle" type="text" />
+        </div>
+        <div>
+          <label class="field-label" for="setTripPeriod">Período / Observação</label>
+          <input id="setTripPeriod" type="text" />
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15px;">Pagantes</h3>
+          <div class="inline-add">
+            <input id="newPayerInput" type="text" placeholder="Nome do novo pagante..." />
+            <button id="btnAddPayer" class="btn-primary btn-sm">Adicionar</button>
+          </div>
+          <div id="payersSettingsList"></div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15px;">Categorias</h3>
+          <div class="inline-add">
+            <input id="newCatInput" type="text" placeholder="Nova categoria..." />
+            <button id="btnAddCat" class="btn-soft btn-sm">Adicionar</button>
+          </div>
+          <div id="catsSettingsList"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:10px;">
+        <button id="btnZeroValues" class="btn-sm">Zerar apenas os valores</button>
+        <button id="btnResetAll" class="btn-danger btn-sm">Restaurar modelo inicial Camaçari</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      Funciona offline e online em um único arquivo HTML • Dados salvos neste navegador ou compartilhados via Link / Nuvem opcional.
+    </footer>
+  </div>
+
+  <!-- MODAL: COMPARTILHAR / NUVEM -->
+  <div id="shareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="shareModalTitle">Compartilhar e Sincronizar</h3>
+        <button class="btn-icon" id="btnCloseShare" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="segmented" style="width:100%;">
+          <button class="share-tab-btn active" data-stab="link" style="flex:1;">Link (#d=...) &amp; Backup</button>
+          <button class="share-tab-btn" data-stab="cloud" style="flex:1;">Link Fixo em Tempo Real</button>
+        </div>
+
+        <!-- Sub-aba Link -->
+        <div id="stab-link" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <label class="field-label" style="margin:0;">Link completo atualizado com os dados</label>
+              <span id="shareUrlLen" style="font-size:11.5px; color:var(--text-muted);">0 caracteres</span>
+            </div>
+            <textarea id="shareUrlBox" class="mono" rows="3" readonly></textarea>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+              <button id="btnCopyShareUrl" class="btn-primary btn-sm">Copiar link</button>
+              <a id="btnSendWhatsApp" class="btn btn-soft btn-sm" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:12px;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:8px; cursor:pointer;">
+              <input id="waIncludeLink" type="checkbox" checked />
+              Incluir o link atualizado ao copiar apenas o resumo
+            </label>
+            <button id="btnCopyWaSummary" class="btn-sm">Copiar apenas resumo p/ WhatsApp</button>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:12px;">
+            <div class="field-label">Backup em arquivo</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="btnExportJson" class="btn-sm">Baixar .json</button>
+              <button id="btnImportJson" class="btn-sm">Importar .json</button>
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+              <button id="btnExportCsv" class="btn-sm">Exportar .csv (Excel)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-aba Nuvem -->
+        <div id="stab-cloud" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="hint">
+            Sem configurar nuvem, o app já funciona perfeitamente pelo modo <strong>Link (#d=...)</strong>. Para todos editarem no mesmo <strong>link fixo em tempo real</strong>, informe um <strong>Firebase Realtime Database</strong> gratuito (REST puro, sem SDK).
+          </div>
+
+          <div>
+            <label class="field-label" for="syncUrlInput">URL do Firebase Realtime Database</label>
+            <input id="syncUrlInput" type="text" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" />
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label class="field-label" for="syncRoomInput">Nome da Sala</label>
+              <input id="syncRoomInput" type="text" placeholder="camacari-2027" />
+            </div>
+            <div>
+              <label class="field-label" for="syncAuthInput">Token / Auth (opcional)</label>
+              <input id="syncAuthInput" type="password" placeholder="Opcional" />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btnConnectCloud" class="btn-primary btn-sm">Conectar e Sincronizar</button>
+            <button id="btnRefreshCloud" class="btn-sm">Atualizar agora</button>
+            <button id="btnDisconnectCloud" class="btn-danger btn-sm">Desconectar</button>
+          </div>
+
+          <div id="cloudStatusBox" class="hint hidden"></div>
+
+          <div style="border-top:1px solid var(--border); padding-top:12px;">
+            <div class="field-label">Publicar pré-configurado na Vercel / GitHub Pages</div>
+            <button id="btnCopySyncSnippet" class="btn-soft btn-sm">Copiar trecho p/ index.html</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnDoneShare" class="btn-sm">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RATEIO -->
+  <div id="splitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3>Rateio da despesa</h3>
+        <button class="btn-icon" id="btnCloseSplit" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="splitSubtitle" style="font-size:13px; color:var(--text-muted);"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:12.5px; font-weight:700;">Quem divide este item?</span>
+          <button id="btnSplitAll" class="btn-sm" style="padding:4px 8px;">Marcar todos</button>
+        </div>
+        <div id="splitCheckList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="splitErr" class="hidden" style="font-size:12px; color:var(--danger); font-weight:600;">Selecione pelo menos 1 pagante.</div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnCancelSplit" class="btn-sm">Cancelar</button>
+        <button id="btnSaveSplit" class="btn-primary btn-sm">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMAÇÃO -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 id="confirmTitle">Confirmar ação</h3>
+        <button class="btn-icon" id="btnCloseConfirm" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="confirmMsg" style="font-size:14px; color:var(--text-muted);"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnConfirmNo" class="btn-sm">Cancelar</button>
+        <button id="btnConfirmYes" class="btn-danger btn-sm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // CONFIGURAÇÃO OPCIONAL DE SINCRONIZAÇÃO EM TEMPO REAL (FIREBASE RTDB REST)
+      // Edite antes de publicar na Vercel / GitHub Pages se quiser link fixo ao vivo.
+      // =========================================================================
+      const DEFAULT_SYNC_URL = ""; // Ex.: "https://seu-projeto-default-rtdb.firebaseio.com"
+      const DEFAULT_SYNC_ROOM = "camacari-2027";
+      const DEFAULT_SYNC_AUTH = ""; // Opcional: token/secret
+
+      const STORAGE_KEY = "camacari_gastos_app_v2";
+      const BACKUP_KEY = "camacari_gastos_backup_local";
+      const SYNC_CFG_KEY = "camacari_gastos_sync_cfg";
+      const EDITOR_KEY = "camacari_gastos_editor_name";
+
+      const STATUSES = ["A cotar", "Cotando", "Confirmado", "Pago"];
+      const STATUS_CLASS = {
+        "A cotar": "s-acotar",
+        "Cotando": "s-cotando",
+        "Confirmado": "s-confirmado",
+        "Pago": "s-pago",
+      };
+
+      function uid() {
+        return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      }
+
+      function createDefaultData() {
+        const cats = [
+          "Hospedagem",
+          "Aluguel de carro",
+          "Combustível",
+          "Compras de supermercado",
+          "Limpeza da casa",
+          "Cozinhar (1x/dia)",
+          "Pedágios e estacionamentos",
+          "Extras (gás, água, gelo, outros)",
+        ];
+        return {
+          title: "Viagem Camaçari",
+          period: "01/03/2027 a 08/03/2027 • 7 noites / 8 dias",
+          payers: ["Carlinha", "Mariana", "Arlete", "Caio"],
+          categories: [...cats],
+          items: cats.map(cat => ({
+            id: uid(),
+            descricao: cat,
+            categoria: cat,
+            valor: "",
+            pagoPor: "",
+            rateio: "ALL",
+            status: "A cotar",
+            data: "",
+            observacoes: cat === "Hospedagem" ? "Casa / taxa de limpeza final" : "",
+          })),
+          updatedAt: Date.now(),
+          updatedBy: "",
+        };
+      }
+
+      // =========================================================================
+      // ESTADO EM MEMÓRIA
+      // =========================================================================
+      let data = createDefaultData();
+      let filters = { search: "", category: "", payer: "", status: "", sort: "default" };
+      let pivotMode = "categoria";
+      let pendingLinkData = null;
+      let editingSplitId = null;
+      let confirmAction = null;
+      let syncCfg = loadSyncConfig();
+      let syncTimer = null;
+      let isSavingCloud = false;
+      let toastTimer = null;
+      let editorName = safeGet(EDITOR_KEY) || "";
+
+      // =========================================================================
+      // UTILITÁRIOS SEGUROS
+      // =========================================================================
+      function safeGet(k) {
+        try { return localStorage.getItem(k); } catch (_) { return null; }
+      }
+      function safeSet(k, v) {
+        try { localStorage.setItem(k, v); return true; } catch (_) { return false; }
+      }
+      function safeRemove(k) {
+        try { localStorage.removeItem(k); } catch (_) {}
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2700);
+      }
+
+      function parseMoney(raw) {
+        if (raw === null || raw === undefined) return null;
+        let s = String(raw).trim().replace(/[R$\s]/g, "");
+        if (!s) return null;
+        const lc = s.lastIndexOf(",");
+        const ld = s.lastIndexOf(".");
+        if (lc > -1 && ld > -1) {
+          s = lc > ld ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+        } else if (lc > -1) {
+          s = s.replace(/\./g, "").replace(",", ".");
+        }
+        const n = parseFloat(s);
+        if (!Number.isFinite(n) || n < 0) return null;
+        return Math.round(n * 100) / 100;
+      }
+
+      function fmtBRL(n) {
+        const v = Number(n);
+        if (!Number.isFinite(v)) return "R$ 0,00";
+        return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+
+      function fmtMoneyInput(raw) {
+        const n = parseMoney(raw);
+        if (n === null) return "";
+        return n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function normalizeSyncUrl(url) {
+        return String(url || "").trim().replace(/\/+$/, "").replace(/\.json$/i, "");
+      }
+
+      function buildSyncEndpoint(cfg) {
+        const base = normalizeSyncUrl(cfg.url);
+        const room = encodeURIComponent(String(cfg.room || DEFAULT_SYNC_ROOM).trim() || DEFAULT_SYNC_ROOM);
+        const auth = String(cfg.auth || "").trim();
+        return `${base}/${room}.json${auth ? "?auth=" + encodeURIComponent(auth) : ""}`;
+      }
+
+      function loadSyncConfig() {
+        const params = new URLSearchParams(window.location.search);
+        const qUrl = params.get("sync");
+        const qRoom = params.get("sala");
+        if (qUrl) {
+          return {
+            url: normalizeSyncUrl(qUrl),
+            room: qRoom || DEFAULT_SYNC_ROOM,
+            auth: DEFAULT_SYNC_AUTH || "",
+            enabled: true,
+          };
+        }
+        try {
+          const saved = JSON.parse(safeGet(SYNC_CFG_KEY) || "null");
+          if (saved && saved.url) return saved;
+        } catch (_) {}
+        return {
+          url: normalizeSyncUrl(DEFAULT_SYNC_URL),
+          room: DEFAULT_SYNC_ROOM,
+          auth: DEFAULT_SYNC_AUTH,
+          enabled: Boolean(DEFAULT_SYNC_URL),
+        };
+      }
+
+      function copyText(text, msg) {
+        const fallback = () => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); showToast(msg || "Copiado!"); }
+          catch (_) { showToast("Não foi possível copiar."); }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg || "Copiado!")).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function openConfirm(title, message, onYes, yesLabel = "Confirmar") {
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMsg").textContent = message;
+        document.getElementById("btnConfirmYes").textContent = yesLabel;
+        confirmAction = onYes;
+        document.getElementById("confirmModal").classList.remove("hidden");
+      }
+
+      function closeConfirm() {
+        document.getElementById("confirmModal").classList.add("hidden");
+        confirmAction = null;
+      }
+
+      // =========================================================================
+      // COMPACTAÇÃO #d=... (CompressionStream 'deflate-raw' + Base64URL)
+      // =========================================================================
+      function toCompactPayload(d) {
+        return {
+          t: d.title,
+          p: d.period,
+          g: d.payers,
+          c: d.categories,
+          u: d.updatedAt || Date.now(),
+          b: d.updatedBy || "",
+          i: d.items.map(it => ({
+            d: it.id,
+            n: it.descricao,
+            c: it.categoria,
+            v: it.valor === "" ? "" : it.valor,
+            p: it.pagoPor || "",
+            r: it.rateio === "ALL" ? 1 : it.rateio,
+            s: it.status || "A cotar",
+            a: it.data || "",
+            o: it.observacoes || "",
+          })),
+        };
+      }
+
+      function fromCompactPayload(obj) {
+        if (!obj || typeof obj !== "object") return null;
+        if (Array.isArray(obj.items)) return sanitizeData(obj);
+        if (!Array.isArray(obj.i)) return null;
+        return sanitizeData({
+          title: obj.t || "Viagem Camaçari",
+          period: obj.p || "",
+          payers: Array.isArray(obj.g) ? obj.g : ["Carlinha", "Mariana", "Arlete", "Caio"],
+          categories: Array.isArray(obj.c) ? obj.c : [],
+          updatedAt: Number(obj.u) || Date.now(),
+          updatedBy: obj.b || "",
+          items: obj.i.map(x => ({
+            id: x.d || uid(),
+            descricao: x.n || x.c || "",
+            categoria: x.c || "",
+            valor: x.v === null || x.v === undefined ? "" : String(x.v),
+            pagoPor: x.p || "",
+            rateio: x.r === 1 || x.r === "ALL" ? "ALL" : (Array.isArray(x.r) ? x.r : "ALL"),
+            status: STATUSES.includes(x.s) ? x.s : "A cotar",
+            data: x.a || "",
+            observacoes: x.o || "",
+          })),
+        });
+      }
+
+      function sanitizeData(raw) {
+        const def = createDefaultData();
+        const payers = Array.isArray(raw.payers) && raw.payers.length > 0
+          ? [...new Set(raw.payers.map(p => String(p).trim()).filter(Boolean))]
+          : def.payers;
+        const categories = Array.isArray(raw.categories) && raw.categories.length > 0
+          ? [...new Set(raw.categories.map(c => String(c).trim()).filter(Boolean))]
+          : def.categories;
+        const items = Array.isArray(raw.items) ? raw.items.map(it => {
+          const validRateio = it.rateio === "ALL" || !Array.isArray(it.rateio)
+            ? "ALL"
+            : it.rateio.filter(p => payers.includes(p));
+          return {
+            id: String(it.id || uid()),
+            descricao: String(it.descricao ?? it.categoria ?? ""),
+            categoria: String(it.categoria || categories[0] || "Outros"),
+            valor: it.valor === null || it.valor === undefined ? "" : String(it.valor),
+            pagoPor: payers.includes(it.pagoPor) ? it.pagoPor : "",
+            rateio: validRateio === "ALL" || validRateio.length === 0 ? "ALL" : validRateio,
+            status: STATUSES.includes(it.status) ? it.status : "A cotar",
+            data: String(it.data || ""),
+            observacoes: String(it.observacoes || ""),
+          };
+        }) : def.items;
+
+        return {
+          title: String(raw.title || def.title),
+          period: String(raw.period || def.period),
+          payers,
+          categories,
+          items,
+          updatedAt: Number(raw.updatedAt) || Date.now(),
+          updatedBy: String(raw.updatedBy || ""),
+        };
+      }
+
+      function bytesToBase64Url(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function base64UrlToBytes(b64u) {
+        let b64 = b64u.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function encodeStateToToken(d) {
+        const json = JSON.stringify(toCompactPayload(d));
+        const bytes = new TextEncoder().encode(json);
+        if (typeof CompressionStream !== "undefined") {
+          try {
+            const cs = new CompressionStream("deflate-raw");
+            const writer = cs.writable.getWriter();
+            writer.write(bytes);
+            writer.close();
+            const buf = await new Response(cs.readable).arrayBuffer();
+            return "z." + bytesToBase64Url(new Uint8Array(buf));
+          } catch (_) {}
+        }
+        return "j." + bytesToBase64Url(bytes);
+      }
+
+      async function decodeTokenToState(token) {
+        if (!token || typeof token !== "string") return null;
+        if (token.startsWith("z.")) {
+          if (typeof DecompressionStream === "undefined") return null;
+          const compressed = base64UrlToBytes(token.slice(2));
+          const ds = new DecompressionStream("deflate-raw");
+          const writer = ds.writable.getWriter();
+          writer.write(compressed);
+          writer.close();
+          const buf = await new Response(ds.readable).arrayBuffer();
+          const json = new TextDecoder().decode(buf);
+          return fromCompactPayload(JSON.parse(json));
+        }
+        if (token.startsWith("j.")) {
+          const rawBytes = base64UrlToBytes(token.slice(2));
+          const json = new TextDecoder().decode(rawBytes);
+          return fromCompactPayload(JSON.parse(json));
+        }
+        return null;
+      }
+
+      function dataFingerprint(d) {
+        return JSON.stringify({ t: d.title, p: d.period, g: d.payers, c: d.categories, i: d.items });
+      }
+
+      async function buildShareUrl() {
+        const token = await encodeStateToToken(data);
+        const base = window.location.href.split("#")[0];
+        return `${base}#d=${token}`;
+      }
+
+      // =========================================================================
+      // PERSISTÊNCIA LOCAL + SYNC NUVEM (REST PURO)
+      // =========================================================================
+      function saveLocal(markUpdated = true) {
+        if (markUpdated) {
+          data.updatedAt = Date.now();
+          data.updatedBy = editorName || "";
+        }
+        safeSet(STORAGE_KEY, JSON.stringify(data));
+        if (markUpdated && syncCfg.enabled && syncCfg.url) {
+          scheduleCloudPush();
+        }
+      }
+
+      function setSyncBadge(state, text) {
+        const badge = document.getElementById("syncBadge");
+        const txt = document.getElementById("syncBadgeText");
+        badge.className = "status-badge" + (state ? " " + state : "");
+        txt.textContent = text;
+      }
+
+      function updateCloudStatusBox(msg, isError) {
+        const box = document.getElementById("cloudStatusBox");
+        box.textContent = msg;
+        box.className = "hint" + (isError ? " hint-warn" : "");
+        box.classList.remove("hidden");
+      }
+
+      function scheduleCloudPush() {
+        setSyncBadge("saving", "Salvando...");
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => { pushToCloud(); }, 700);
+      }
+
+      async function pushToCloud() {
+        if (!syncCfg.enabled || !syncCfg.url) return;
+        isSavingCloud = true;
+        try {
+          const res = await fetch(buildSyncEndpoint(syncCfg), {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          setSyncBadge("synced", "Sincronizado");
+          updateCloudStatusBox("Conectado e salvo na nuvem às " + new Date().toLocaleTimeString("pt-BR") + ".", false);
+        } catch (err) {
+          setSyncBadge("error", "Erro de conexão / permissão");
+          updateCloudStatusBox("Falha ao salvar (" + err.message + "). Verifique a URL e as regras de leitura/escrita do Firebase RTDB.", true);
+        } finally {
+          isSavingCloud = false;
+        }
+      }
+
+      async function pullFromCloud(silent = false) {
+        if (!syncCfg.enabled || !syncCfg.url || isSavingCloud) return;
+        try {
+          const res = await fetch(buildSyncEndpoint(syncCfg), { method: "GET", cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const remote = await res.json();
+          if (remote && typeof remote === "object") {
+            const sanitized = sanitizeData(remote);
+            if ((sanitized.updatedAt || 0) > (data.updatedAt || 0)) {
+              data = sanitized;
+              safeSet(STORAGE_KEY, JSON.stringify(data));
+              renderAll();
+              if (silent) showToast("Atualizado agora" + (data.updatedBy ? " por " + data.updatedBy : ""));
+            }
+          } else if (!silent) {
+            await pushToCloud();
+          }
+          setSyncBadge("synced", "Sincronizado");
+        } catch (err) {
+          setSyncBadge("error", "Erro de conexão / permissão");
+          if (!silent) {
+            updateCloudStatusBox("Erro ao buscar dados (" + err.message + "). Verifique a URL e as regras do RTDB.", true);
+          }
+        }
+      }
+
+      // Polling a cada 10s apenas quando visível e sem campo focado
+      setInterval(() => {
+        if (!syncCfg.enabled || !syncCfg.url) return;
+        if (document.visibilityState !== "visible") return;
+        const active = document.activeElement;
+        if (active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)) return;
+        pullFromCloud(true);
+      }, 10000);
+
+      // =========================================================================
+      // CÁLCULOS DE RATEIO E ACERTO
+      // =========================================================================
+      function getItemSplitList(item) {
+        if (item.rateio === "ALL" || !Array.isArray(item.rateio)) return [...data.payers];
+        const valid = item.rateio.filter(p => data.payers.includes(p));
+        return valid.length > 0 ? valid : [...data.payers];
+      }
+
+      function computeSettlement() {
+        const map = {};
+        data.payers.forEach(name => {
+          map[name] = { name, paid: 0, share: 0, balance: 0 };
+        });
+
+        let total = 0;
+        let assignedTotal = 0;
+        let unassignedTotal = 0;
+
+        data.items.forEach(it => {
+          const val = parseMoney(it.valor);
+          if (!val || val <= 0) return;
+          total += val;
+          const split = getItemSplitList(it);
+          const each = val / split.length;
+          split.forEach(name => {
+            if (map[name]) map[name].share += each;
+          });
+          if (it.pagoPor && map[it.pagoPor]) {
+            map[it.pagoPor].paid += val;
+            assignedTotal += val;
+          } else {
+            unassignedTotal += val;
+          }
+        });
+
+        const rows = data.payers.map(name => {
+          const r = map[name];
+          r.paid = Math.round(r.paid * 100) / 100;
+          r.share = Math.round(r.share * 100) / 100;
+          r.balance = Math.round((r.paid - r.share) * 100) / 100;
+          return r;
+        });
+
+        const debtors = rows.filter(r => r.balance < -0.01).map(r => ({ name: r.name, amt: -r.balance })).sort((a, b) => b.amt - a.amt);
+        const creditors = rows.filter(r => r.balance > 0.01).map(r => ({ name: r.name, amt: r.balance })).sort((a, b) => b.amt - a.amt);
+        const transfers = [];
+        let i = 0, j = 0;
+        while (i < debtors.length && j < creditors.length) {
+          const d = debtors[i], c = creditors[j];
+          const amt = Math.min(d.amt, c.amt);
+          if (amt > 0.01) {
+            transfers.push({ from: d.name, to: c.name, amount: Math.round(amt * 100) / 100 });
+          }
+          d.amt = Math.round((d.amt - amt) * 100) / 100;
+          c.amt = Math.round((c.amt - amt) * 100) / 100;
+          if (d.amt <= 0.01) i++;
+          if (c.amt <= 0.01) j++;
+        }
+
+        return {
+          total: Math.round(total * 100) / 100,
+          assignedTotal: Math.round(assignedTotal * 100) / 100,
+          unassignedTotal: Math.round(unassignedTotal * 100) / 100,
+          rows,
+          transfers,
+        };
+      }
+
+      // =========================================================================
+      // RENDERIZAÇÃO
+      // =========================================================================
+      function renderAll() {
+        renderHeaderAndKPIs();
+        renderFilterSelects();
+        renderExpenses();
+        renderPivot();
+        renderSettlement();
+        renderSettings();
+      }
+
+      function renderHeaderAndKPIs() {
+        const hTitle = document.getElementById("headerTitle");
+        const hPeriod = document.getElementById("headerPeriod");
+        if (document.activeElement !== hTitle) hTitle.value = data.title;
+        if (document.activeElement !== hPeriod) hPeriod.value = data.period;
+
+        const edSel = document.getElementById("editingAsSelect");
+        edSel.innerHTML = `<option value="">(Ninguém)</option>` +
+          data.payers.map(p => `<option value="${esc(p)}" ${p === editorName ? "selected" : ""}>${esc(p)}</option>`).join("");
+
+        const { total, assignedTotal } = computeSettlement();
+        const filled = data.items.filter(it => (parseMoney(it.valor) || 0) > 0).length;
+        const pCount = Math.max(1, data.payers.length);
+
+        document.getElementById("kpiTotal").textContent = fmtBRL(total);
+        document.getElementById("kpiAverage").textContent = fmtBRL(total / pCount);
+        document.getElementById("kpiPayersSub").textContent = `${data.payers.length} pagante(s): ${data.payers.join(", ")}`;
+        document.getElementById("kpiAssigned").textContent = fmtBRL(assignedTotal);
+        document.getElementById("kpiFilled").textContent = `${filled} de ${data.items.length}`;
+        document.getElementById("kpiLastUpdate").textContent = data.updatedBy
+          ? `Últ. edição: ${data.updatedBy}`
+          : (syncCfg.enabled ? "Sincronização ativa" : "Salvo localmente");
+      }
+
+      function renderFilterSelects() {
+        const fCat = document.getElementById("fCategory");
+        const cats = [...new Set([...data.categories, ...data.items.map(i => i.categoria)])].filter(Boolean);
+        fCat.innerHTML = `<option value="">Categoria: Todas</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        fCat.value = filters.category;
+
+        const fPay = document.getElementById("fPayer");
+        fPay.innerHTML = `<option value="">Pago por: Todos</option><option value="__NONE__">A definir</option>` +
+          data.payers.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+        fPay.value = filters.payer;
+
+        document.getElementById("fStatus").value = filters.status;
+        document.getElementById("fSort").value = filters.sort;
+
+        const hasFilter = Boolean(filters.search || filters.category || filters.payer || filters.status);
+        document.getElementById("btnClearFilters").classList.toggle("hidden", !hasFilter);
+      }
+
+      function getFilteredItems() {
+        const q = filters.search.trim().toLowerCase();
+        let list = data.items.filter(it => {
+          if (q && !`${it.descricao} ${it.categoria} ${it.observacoes}`.toLowerCase().includes(q)) return false;
+          if (filters.category && it.categoria !== filters.category) return false;
+          if (filters.payer === "__NONE__" && it.pagoPor) return false;
+          if (filters.payer && filters.payer !== "__NONE__" && it.pagoPor !== filters.payer) return false;
+          if (filters.status && it.status !== filters.status) return false;
+          return true;
+        });
+
+        if (filters.sort === "value_desc") {
+          list = [...list].sort((a, b) => (parseMoney(b.valor) || 0) - (parseMoney(a.valor) || 0));
+        } else if (filters.sort === "category_asc") {
+          list = [...list].sort((a, b) => a.categoria.localeCompare(b.categoria, "pt-BR"));
+        } else if (filters.sort === "status") {
+          list = [...list].sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status));
+        }
+        return list;
+      }
+
+      function catOptions(selected) {
+        const cats = [...new Set([...data.categories, selected].filter(Boolean))];
+        return cats.map(c => `<option value="${esc(c)}" ${c === selected ? "selected" : ""}>${esc(c)}</option>`).join("");
+      }
+
+      function payerOptions(selected) {
+        return `<option value="" ${!selected ? "selected" : ""}>A definir</option>` +
+          data.payers.map(p => `<option value="${esc(p)}" ${p === selected ? "selected" : ""}>${esc(p)}</option>`).join("");
+      }
+
+      function statusOptions(selected) {
+        return STATUSES.map(s => `<option value="${s}" ${s === selected ? "selected" : ""}>${s}</option>`).join("");
+      }
+
+      function splitChipText(it) {
+        const sp = getItemSplitList(it);
+        if (sp.length === data.payers.length) return { text: `Todos (${sp.length})`, custom: false };
+        return { text: `${sp.length} pagante${sp.length > 1 ? "s" : ""}`, custom: true };
+      }
+
+      function renderExpenses() {
+        const rows = getFilteredItems();
+        const tbody = document.getElementById("expensesTbody");
+        const mList = document.getElementById("expensesMobile");
+        const empty = document.getElementById("expensesEmpty");
+
+        if (rows.length === 0) {
+          tbody.innerHTML = "";
+          mList.innerHTML = "";
+          empty.classList.remove("hidden");
+        } else {
+          empty.classList.add("hidden");
+
+          tbody.innerHTML = rows.map(it => {
+            const chip = splitChipText(it);
+            const sCls = STATUS_CLASS[it.status] || "s-acotar";
+            return `
+              <tr data-id="${esc(it.id)}">
+                <td><input class="cell-input" data-field="descricao" type="text" value="${esc(it.descricao)}" placeholder="Descrição..." /></td>
+                <td><select class="cell-input" data-field="categoria">${catOptions(it.categoria)}</select></td>
+                <td><input class="cell-input cell-amount tabular" data-field="valor" type="text" inputmode="decimal" value="${esc(fmtMoneyInput(it.valor))}" placeholder="0,00" /></td>
+                <td><select class="cell-input" data-field="pagoPor">${payerOptions(it.pagoPor)}</select></td>
+                <td><button type="button" class="split-chip ${chip.custom ? "custom" : ""}" data-action="split">${esc(chip.text)}</button></td>
+                <td><select class="status-pill ${sCls}" data-field="status">${statusOptions(it.status)}</select></td>
+                <td><input class="cell-input" data-field="observacoes" type="text" value="${esc(it.observacoes)}" placeholder="Obs..." /></td>
+                <td class="text-right"><button type="button" class="btn-icon btn-sm" data-action="del" title="Excluir" aria-label="Excluir">🗑</button></td>
+              </tr>
+            `;
+          }).join("");
+
+          mList.innerHTML = rows.map(it => {
+            const chip = splitChipText(it);
+            const sCls = STATUS_CLASS[it.status] || "s-acotar";
+            return `
+              <div class="expense-card" data-id="${esc(it.id)}">
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <input data-field="descricao" type="text" value="${esc(it.descricao)}" placeholder="Descrição..." style="font-weight:700;" />
+                  <button type="button" class="btn-icon btn-sm" data-action="del" aria-label="Excluir">🗑</button>
+                </div>
+                <div class="ec-row-2">
+                  <div>
+                    <label class="ec-label">Categoria</label>
+                    <select data-field="categoria">${catOptions(it.categoria)}</select>
+                  </div>
+                  <div>
+                    <label class="ec-label">Valor (R$)</label>
+                    <input class="tabular" data-field="valor" type="text" inputmode="decimal" value="${esc(fmtMoneyInput(it.valor))}" placeholder="0,00" style="font-weight:700; text-align:right;" />
+                  </div>
+                </div>
+                <div class="ec-row-2">
+                  <div>
+                    <label class="ec-label">Pago por</label>
+                    <select data-field="pagoPor">${payerOptions(it.pagoPor)}</select>
+                  </div>
+                  <div>
+                    <label class="ec-label">Status</label>
+                    <select class="status-pill ${sCls}" data-field="status" style="width:100%; padding:8px 10px;">${statusOptions(it.status)}</select>
+                  </div>
+                </div>
+                <input data-field="observacoes" type="text" value="${esc(it.observacoes)}" placeholder="Observações..." />
+                <div class="ec-footer">
+                  <button type="button" class="split-chip ${chip.custom ? "custom" : ""}" data-action="split">Rateio: ${esc(chip.text)}</button>
+                  <span style="font-size:12px; color:var(--text-muted);" class="tabular">
+                    Cota: <strong>${(parseMoney(it.valor) || 0) > 0 ? fmtBRL(parseMoney(it.valor) / getItemSplitList(it).length) : "—"}</strong>
+                  </span>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        const sub = rows.reduce((s, it) => s + (parseMoney(it.valor) || 0), 0);
+        const tot = data.items.reduce((s, it) => s + (parseMoney(it.valor) || 0), 0);
+        document.getElementById("ftCount").textContent = String(rows.length);
+        document.getElementById("ftSubtotal").textContent = fmtBRL(sub);
+        document.getElementById("ftTotal").textContent = fmtBRL(tot);
+      }
+
+      function renderPivot() {
+        const wrap = document.getElementById("pivotTableWrap");
+        const chart = document.getElementById("pivotChart");
+        const totalAll = data.items.reduce((s, it) => s + (parseMoney(it.valor) || 0), 0);
+        document.getElementById("chartTotal").textContent = `Total: ${fmtBRL(totalAll)}`;
+
+        document.querySelectorAll(".pivot-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.pivot === pivotMode);
+        });
+
+        if (pivotMode === "matriz") {
+          const cats = [...new Set([...data.categories, ...data.items.map(i => i.categoria)])].filter(Boolean);
+          const matrix = {};
+          cats.forEach(c => {
+            matrix[c] = { total: 0, paid: {} };
+            data.payers.forEach(p => { matrix[c].paid[p] = 0; });
+          });
+          data.items.forEach(it => {
+            const v = parseMoney(it.valor) || 0;
+            if (!matrix[it.categoria]) {
+              matrix[it.categoria] = { total: 0, paid: {} };
+              data.payers.forEach(p => { matrix[it.categoria].paid[p] = 0; });
+            }
+            matrix[it.categoria].total += v;
+            if (it.pagoPor && matrix[it.categoria].paid[it.pagoPor] !== undefined) {
+              matrix[it.categoria].paid[it.pagoPor] += v;
+            }
+          });
+
+          wrap.innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoria</th>
+                  ${data.payers.map(p => `<th class="text-right">${esc(p)}</th>`).join("")}
+                  <th class="text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${Object.entries(matrix).map(([cat, info]) => `
+                  <tr>
+                    <td><strong>${esc(cat)}</strong></td>
+                    ${data.payers.map(p => `<td class="text-right tabular">${info.paid[p] > 0 ? fmtBRL(info.paid[p]) : '<span style="color:#cbd5e1">—</span>'}</td>`).join("")}
+                    <td class="text-right tabular"><strong>${fmtBRL(info.total)}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `;
+        } else {
+          const groups = {};
+          data.items.forEach(it => {
+            const key = pivotMode === "categoria" ? it.categoria : pivotMode === "pagante" ? (it.pagoPor || "A definir") : it.status;
+            if (!groups[key]) groups[key] = { label: key, qtd: 0, total: 0 };
+            groups[key].qtd += 1;
+            groups[key].total += parseMoney(it.valor) || 0;
+          });
+          const list = Object.values(groups).sort((a, b) => b.total - a.total || a.label.localeCompare(b.label, "pt-BR"));
+          const head = pivotMode === "categoria" ? "Categoria" : pivotMode === "pagante" ? "Quem Pagou" : "Status";
+
+          wrap.innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>${head}</th>
+                  <th class="text-center">Qtd</th>
+                  <th class="text-right">Total (R$)</th>
+                  <th class="text-right">% do Total</th>
+                  <th class="text-right">Média/item</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(g => {
+                  const pct = totalAll > 0 ? (g.total / totalAll) * 100 : 0;
+                  const avg = g.qtd > 0 ? g.total / g.qtd : 0;
+                  return `
+                    <tr>
+                      <td><strong>${esc(g.label)}</strong></td>
+                      <td class="text-center tabular">${g.qtd}</td>
+                      <td class="text-right tabular"><strong>${fmtBRL(g.total)}</strong></td>
+                      <td class="text-right tabular">${pct.toFixed(1).replace(".", ",")}%</td>
+                      <td class="text-right tabular">${fmtBRL(avg)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+
+        // Gráfico de barras horizontais
+        const byCat = {};
+        data.items.forEach(it => {
+          const v = parseMoney(it.valor) || 0;
+          if (v > 0) byCat[it.categoria] = (byCat[it.categoria] || 0) + v;
+        });
+        const sorted = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+        if (sorted.length === 0) {
+          chart.innerHTML = `<div class="empty">Preencha os valores na aba <strong>Gastos</strong> para visualizar o gráfico de distribuição.</div>`;
+        } else {
+          chart.innerHTML = sorted.map(([cat, val]) => {
+            const pct = totalAll > 0 ? (val / totalAll) * 100 : 0;
+            return `
+              <div>
+                <div class="bar-item-head">
+                  <span><strong>${esc(cat)}</strong></span>
+                  <span class="tabular">${fmtBRL(val)} (${pct.toFixed(1).replace(".", ",")}%)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, pct)}%"></div></div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      function renderSettlement() {
+        const { total, unassignedTotal, rows, transfers } = computeSettlement();
+        const alertBox = document.getElementById("unassignedAlert");
+        if (unassignedTotal > 0) {
+          alertBox.innerHTML = `<div><strong>Atenção:</strong> há <strong>${fmtBRL(unassignedTotal)}</strong> em gastos com valor preenchido mas sem <strong>"Pago por"</strong> definido. Atribua quem pagou para que o acerto fique exato.</div>`;
+          alertBox.classList.remove("hidden");
+        } else {
+          alertBox.classList.add("hidden");
+        }
+
+        document.getElementById("settlementTbody").innerHTML = rows.map(r => {
+          let badge = `<span class="badge badge-neutral">Sem gastos</span>`;
+          let color = "var(--text-muted)";
+          if (total > 0) {
+            if (r.balance > 0.01) { badge = `<span class="badge badge-receive">A receber</span>`; color = "var(--success)"; }
+            else if (r.balance < -0.01) { badge = `<span class="badge badge-pay">A pagar</span>`; color = "var(--danger)"; }
+            else { badge = `<span class="badge badge-ok">Quitado</span>`; color = "var(--primary-soft-text)"; }
+          }
+          return `
+            <tr>
+              <td><strong>${esc(r.name)}</strong></td>
+              <td class="text-right tabular">${fmtBRL(r.paid)}</td>
+              <td class="text-right tabular">${fmtBRL(r.share)}</td>
+              <td class="text-right tabular" style="font-weight:800; color:${color};">${r.balance > 0.01 ? "+" : ""}${fmtBRL(r.balance)}</td>
+              <td class="text-right">${badge}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const tList = document.getElementById("transfersList");
+        if (total === 0) {
+          tList.innerHTML = `<div class="empty">Adicione os gastos para gerar a sugestão de PIX.</div>`;
+        } else if (transfers.length === 0) {
+          tList.innerHTML = `<div class="empty" style="color:var(--primary-soft-text); background:var(--primary-soft); border-color:#99f6e4;">Tudo quitado entre o grupo!</div>`;
+        } else {
+          tList.innerHTML = transfers.map(t => `
+            <div class="transfer-item">
+              <div><strong>${esc(t.from)}</strong> → <strong style="color:var(--primary);">${esc(t.to)}</strong><div class="tabular" style="font-weight:800; font-size:15px;">${fmtBRL(t.amount)}</div></div>
+              <button type="button" class="btn-sm" data-copy-val="${t.amount.toFixed(2).replace(".", ",")}">Copiar valor</button>
+            </div>
+          `).join("");
+        }
+      }
+
+      function renderSettings() {
+        const sTitle = document.getElementById("setTripTitle");
+        const sPeriod = document.getElementById("setTripPeriod");
+        if (document.activeElement !== sTitle) sTitle.value = data.title;
+        if (document.activeElement !== sPeriod) sPeriod.value = data.period;
+
+        document.getElementById("payersSettingsList").innerHTML = data.payers.map((p, idx) => `
+          <div class="list-row">
+            <input type="text" value="${esc(p)}" data-rename-payer="${idx}" />
+            <button type="button" class="btn-icon btn-sm btn-danger" data-del-payer="${idx}" ${data.payers.length <= 1 ? "disabled" : ""} title="Remover">✕</button>
+          </div>
+        `).join("");
+
+        document.getElementById("catsSettingsList").innerHTML = data.categories.map((c, idx) => `
+          <div class="list-row">
+            <input type="text" value="${esc(c)}" data-rename-cat="${idx}" />
+            <button type="button" class="btn-icon btn-sm btn-danger" data-del-cat="${idx}" title="Remover">✕</button>
+          </div>
+        `).join("");
+      }
+
+      // =========================================================================
+      // WHATSAPP & BACKUPS
+      // =========================================================================
+      function buildWhatsAppText(urlOrNull) {
+        const { total, rows, transfers } = computeSettlement();
+        const lines = [];
+        lines.push(`*Gastos — ${data.title}*`);
+        if (data.period) lines.push(`_${data.period}_`);
+        lines.push(`*Pagantes (${data.payers.length}):* ${data.payers.join(", ")}`);
+        lines.push("");
+        lines.push("*Categorias:*");
+        data.items.forEach((it, idx) => {
+          const val = parseMoney(it.valor);
+          const vStr = val !== null ? fmtBRL(val) : "R$ ";
+          lines.push(`${idx + 1}. *${it.descricao || it.categoria}:* ${vStr}`);
+          lines.push(`   _Pago por:_ ${it.pagoPor || ""}`);
+        });
+        lines.push("");
+        lines.push(`*Total geral:* ${total > 0 ? fmtBRL(total) : "R$ "}`);
+        lines.push(`*Cota média (÷ ${data.payers.length}):* ${total > 0 ? fmtBRL(total / Math.max(1, data.payers.length)) : "R$ "}`);
+        lines.push("");
+        lines.push("*Já pago por cada um:*");
+        rows.forEach(r => { lines.push(`• ${r.name}: ${total > 0 ? fmtBRL(r.paid) : "R$ "}`); });
+        if (transfers.length > 0) {
+          lines.push("");
+          lines.push("*Sugestão de PIX:*");
+          transfers.forEach(t => lines.push(`• *${t.from}* → *${t.to}*: ${fmtBRL(t.amount)}`));
+        }
+        if (urlOrNull) {
+          lines.push("");
+          lines.push(`*Editar e atualizar a tabela:*\n${urlOrNull}`);
+        }
+        return lines.join("\n");
+      }
+
+      function exportCSV() {
+        const sep = ";";
+        const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const { total, rows } = computeSettlement();
+        const lines = [
+          [q(data.title), q(data.period)].join(sep),
+          [q("Pagantes"), q(data.payers.join(", "))].join(sep),
+          "",
+          ["Descrição", "Categoria", "Valor (R$)", "Pago por", "Rateio", "Status", "Observações"].map(q).join(sep),
+        ];
+        data.items.forEach(it => {
+          const v = parseMoney(it.valor);
+          lines.push([
+            q(it.descricao), q(it.categoria),
+            q(v !== null ? v.toFixed(2).replace(".", ",") : ""),
+            q(it.pagoPor || "A definir"),
+            q(it.rateio === "ALL" ? "Todos" : getItemSplitList(it).join(", ")),
+            q(it.status), q(it.observacoes),
+          ].join(sep));
+        });
+        lines.push([q("TOTAL GERAL"), "", q(total.toFixed(2).replace(".", ",")), "", "", "", ""].join(sep));
+        lines.push("");
+        lines.push(["Pagante", "Total Pago (R$)", "Cota Devida (R$)", "Saldo (R$)"].map(q).join(sep));
+        rows.forEach(r => {
+          lines.push([
+            q(r.name),
+            q(r.paid.toFixed(2).replace(".", ",")),
+            q(r.share.toFixed(2).replace(".", ",")),
+            q(r.balance.toFixed(2).replace(".", ",")),
+          ].join(sep));
+        });
+        downloadFile("\uFEFF" + lines.join("\r\n"), "gastos-viagem-camacari.csv", "text/csv;charset=utf-8;");
+        showToast("CSV exportado!");
+      }
+
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // =========================================================================
+      // MODAL COMPARTILHAR
+      // =========================================================================
+      async function openShareModal() {
+        document.getElementById("shareModal").classList.remove("hidden");
+        document.getElementById("syncUrlInput").value = syncCfg.url || "";
+        document.getElementById("syncRoomInput").value = syncCfg.room || DEFAULT_SYNC_ROOM;
+        document.getElementById("syncAuthInput").value = syncCfg.auth || "";
+        const url = await buildShareUrl();
+        document.getElementById("shareUrlBox").value = url;
+        document.getElementById("shareUrlLen").textContent = `${url.length} caracteres`;
+        const waText = buildWhatsAppText(url);
+        document.getElementById("btnSendWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+      }
+
+      // =========================================================================
+      // EVENTOS
+      // =========================================================================
+      document.getElementById("headerTitle").addEventListener("input", e => {
+        data.title = e.target.value;
+        saveLocal();
+        document.getElementById("setTripTitle").value = data.title;
+      });
+      document.getElementById("headerPeriod").addEventListener("input", e => {
+        data.period = e.target.value;
+        saveLocal();
+        document.getElementById("setTripPeriod").value = data.period;
+      });
+      document.getElementById("editingAsSelect").addEventListener("change", e => {
+        editorName = e.target.value;
+        safeSet(EDITOR_KEY, editorName);
+        renderHeaderAndKPIs();
+      });
+
+      // Abas principais
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `tab-${tab}`));
+          if (tab === "dinamica") renderPivot();
+          if (tab === "acerto") renderSettlement();
+        });
+      });
+
+      // Filtros
+      ["fSearch", "fCategory", "fPayer", "fStatus", "fSort"].forEach(id => {
+        document.getElementById(id).addEventListener(id === "fSearch" ? "input" : "change", e => {
+          const map = { fSearch: "search", fCategory: "category", fPayer: "payer", fStatus: "status", fSort: "sort" };
+          filters[map[id]] = e.target.value;
+          renderFilterSelects();
+          renderExpenses();
+        });
+      });
+      document.getElementById("btnClearFilters").addEventListener("click", () => {
+        filters = { search: "", category: "", payer: "", status: "", sort: "default" };
+        document.getElementById("fSearch").value = "";
+        renderFilterSelects();
+        renderExpenses();
+      });
+
+      // Adicionar gasto
+      function addExpense() {
+        const cat = data.categories[0] || "Outros";
+        data.items.push({
+          id: uid(),
+          descricao: "",
+          categoria: cat,
+          valor: "",
+          pagoPor: "",
+          rateio: "ALL",
+          status: "A cotar",
+          data: "",
+          observacoes: "",
+        });
+        saveLocal();
+        renderAll();
+        showToast("Novo gasto adicionado.");
+      }
+      document.getElementById("btnAddExpense").addEventListener("click", addExpense);
+      document.getElementById("btnAddTop").addEventListener("click", addExpense);
+
+      // Edição inline / delete / rateio
+      function onExpenseChange(e) {
+        const row = e.target.closest("[data-id]");
+        if (!row) return;
+        const it = data.items.find(x => x.id === row.dataset.id);
+        if (!it) return;
+        const field = e.target.dataset.field;
+        if (!field) return;
+        if (field === "valor") {
+          const n = parseMoney(e.target.value);
+          it.valor = n === null ? "" : String(n);
+          e.target.value = fmtMoneyInput(it.valor);
+        } else {
+          it[field] = e.target.value;
+        }
+        saveLocal();
+        renderAll();
+      }
+      function onExpenseClick(e) {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const row = btn.closest("[data-id]");
+        if (!row) return;
+        const id = row.dataset.id;
+        const it = data.items.find(x => x.id === id);
+        if (!it) return;
+
+        if (btn.dataset.action === "del") {
+          openConfirm("Excluir gasto", `Remover "${it.descricao || it.categoria}"?`, () => {
+            data.items = data.items.filter(x => x.id !== id);
+            saveLocal();
+            renderAll();
+            showToast("Gasto excluído.");
+          }, "Excluir");
+        } else if (btn.dataset.action === "split") {
+          editingSplitId = id;
+          document.getElementById("splitSubtitle").textContent = it.descricao || it.categoria;
+          const cur = new Set(getItemSplitList(it));
+          document.getElementById("splitCheckList").innerHTML = data.payers.map(p => `
+            <label style="display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--border); border-radius:10px; cursor:pointer;">
+              <input type="checkbox" class="split-cb" value="${esc(p)}" ${cur.has(p) ? "checked" : ""} />
+              <span style="font-weight:600;">${esc(p)}</span>
+            </label>
+          `).join("");
+          document.getElementById("splitErr").classList.add("hidden");
+          document.getElementById("splitModal").classList.remove("hidden");
+        }
+      }
+      ["expensesTbody", "expensesMobile"].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("change", onExpenseChange);
+        el.addEventListener("click", onExpenseClick);
+      });
+
+      // Modal Rateio
+      document.getElementById("btnCloseSplit").addEventListener("click", () => document.getElementById("splitModal").classList.add("hidden"));
+      document.getElementById("btnCancelSplit").addEventListener("click", () => document.getElementById("splitModal").classList.add("hidden"));
+      document.getElementById("btnSplitAll").addEventListener("click", () => {
+        document.querySelectorAll(".split-cb").forEach(cb => { cb.checked = true; });
+      });
+      document.getElementById("btnSaveSplit").addEventListener("click", () => {
+        const checked = [...document.querySelectorAll(".split-cb:checked")].map(cb => cb.value);
+        if (checked.length === 0) {
+          document.getElementById("splitErr").classList.remove("hidden");
+          return;
+        }
+        const it = data.items.find(x => x.id === editingSplitId);
+        if (it) {
+          it.rateio = checked.length === data.payers.length ? "ALL" : checked;
+          saveLocal();
+          renderAll();
+          showToast("Rateio atualizado!");
+        }
+        document.getElementById("splitModal").classList.add("hidden");
+      });
+
+      // Pivot mode
+      document.querySelectorAll(".pivot-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pivotMode = btn.dataset.pivot;
+          renderPivot();
+        });
+      });
+
+      // Copiar valor do PIX
+      document.getElementById("transfersList").addEventListener("click", e => {
+        const btn = e.target.closest("[data-copy-val]");
+        if (btn) copyText(btn.dataset.copyVal, "Valor copiado!");
+      });
+
+      // Personalizar
+      document.getElementById("setTripTitle").addEventListener("input", e => {
+        data.title = e.target.value;
+        saveLocal();
+        renderHeaderAndKPIs();
+      });
+      document.getElementById("setTripPeriod").addEventListener("input", e => {
+        data.period = e.target.value;
+        saveLocal();
+        renderHeaderAndKPIs();
+      });
+      document.getElementById("btnAddPayer").addEventListener("click", () => {
+        const inp = document.getElementById("newPayerInput");
+        const name = inp.value.trim();
+        if (!name || data.payers.includes(name)) return;
+        data.payers.push(name);
+        inp.value = "";
+        saveLocal();
+        renderAll();
+        showToast(`${name} adicionado(a).`);
+      });
+      document.getElementById("payersSettingsList").addEventListener("change", e => {
+        const idx = e.target.dataset.renamePayer;
+        if (idx === undefined) return;
+        const oldName = data.payers[Number(idx)];
+        const newName = e.target.value.trim();
+        if (!newName || newName === oldName || data.payers.includes(newName)) { e.target.value = oldName; return; }
+        data.payers[Number(idx)] = newName;
+        data.items.forEach(it => {
+          if (it.pagoPor === oldName) it.pagoPor = newName;
+          if (Array.isArray(it.rateio)) it.rateio = it.rateio.map(p => (p === oldName ? newName : p));
+        });
+        if (editorName === oldName) { editorName = newName; safeSet(EDITOR_KEY, newName); }
+        saveLocal();
+        renderAll();
+        showToast("Pagante renomeado.");
+      });
+      document.getElementById("payersSettingsList").addEventListener("click", e => {
+        const btn = e.target.closest("[data-del-payer]");
+        if (!btn || data.payers.length <= 1) return;
+        const name = data.payers[Number(btn.dataset.delPayer)];
+        openConfirm("Remover pagante", `Remover "${name}" do grupo? Itens pagos por ${name} ficarão como "A definir".`, () => {
+          data.payers = data.payers.filter(p => p !== name);
+          data.items.forEach(it => {
+            if (it.pagoPor === name) it.pagoPor = "";
+            if (Array.isArray(it.rateio)) {
+              it.rateio = it.rateio.filter(p => p !== name);
+              if (it.rateio.length === 0) it.rateio = "ALL";
+            }
+          });
+          saveLocal();
+          renderAll();
+          showToast("Pagante removido.");
+        }, "Remover");
+      });
+
+      document.getElementById("btnAddCat").addEventListener("click", () => {
+        const inp = document.getElementById("newCatInput");
+        const name = inp.value.trim();
+        if (!name || data.categories.includes(name)) return;
+        data.categories.push(name);
+        inp.value = "";
+        saveLocal();
+        renderAll();
+        showToast("Categoria adicionada.");
+      });
+      document.getElementById("catsSettingsList").addEventListener("change", e => {
+        const idx = e.target.dataset.renameCat;
+        if (idx === undefined) return;
+        const oldName = data.categories[Number(idx)];
+        const newName = e.target.value.trim();
+        if (!newName || newName === oldName) { e.target.value = oldName; return; }
+        data.categories[Number(idx)] = newName;
+        data.items.forEach(it => { if (it.categoria === oldName) it.categoria = newName; });
+        saveLocal();
+        renderAll();
+      });
+      document.getElementById("catsSettingsList").addEventListener("click", e => {
+        const btn = e.target.closest("[data-del-cat]");
+        if (!btn) return;
+        data.categories.splice(Number(btn.dataset.delCat), 1);
+        saveLocal();
+        renderAll();
+      });
+
+      document.getElementById("btnZeroValues").addEventListener("click", () => {
+        openConfirm("Zerar valores", "Limpar todos os valores, quem pagou e voltar status para 'A cotar'?", () => {
+          data.items.forEach(it => { it.valor = ""; it.pagoPor = ""; it.status = "A cotar"; });
+          saveLocal();
+          renderAll();
+          showToast("Valores zerados.");
+        }, "Zerar");
+      });
+      document.getElementById("btnResetAll").addEventListener("click", () => {
+        openConfirm("Restaurar modelo inicial", "Isso substituirá todos os dados pelo modelo em branco de Camaçari.", () => {
+          data = createDefaultData();
+          saveLocal();
+          renderAll();
+          showToast("Modelo inicial restaurado.");
+        }, "Restaurar");
+      });
+
+      // Modal Compartilhar
+      document.getElementById("btnShareModal").addEventListener("click", openShareModal);
+      document.getElementById("btnShareFooter").addEventListener("click", openShareModal);
+      document.getElementById("btnCloseShare").addEventListener("click", () => document.getElementById("shareModal").classList.add("hidden"));
+      document.getElementById("btnDoneShare").addEventListener("click", () => document.getElementById("shareModal").classList.add("hidden"));
+
+      document.querySelectorAll(".share-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".share-tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const s = btn.dataset.stab;
+          document.getElementById("stab-link").classList.toggle("hidden", s !== "link");
+          document.getElementById("stab-cloud").classList.toggle("hidden", s !== "cloud");
+        });
+      });
+
+      document.getElementById("btnCopyShareUrl").addEventListener("click", () => {
+        const url = document.getElementById("shareUrlBox").value;
+        copyText(url, "Link copiado!");
+        const btn = document.getElementById("btnCopyShareUrl");
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = "Copiar link"; }, 1600);
+      });
+      document.getElementById("btnCopyWaSummary").addEventListener("click", async () => {
+        const inc = document.getElementById("waIncludeLink").checked;
+        const url = inc ? await buildShareUrl() : null;
+        copyText(buildWhatsAppText(url), "Resumo copiado para o WhatsApp!");
+      });
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        downloadFile(JSON.stringify(data, null, 2), "gastos-viagem-camacari.json", "application/json");
+        showToast("Backup .json baixado!");
+      });
+      document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("importJsonInput").click());
+      document.getElementById("importJsonInput").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            data = sanitizeData(parsed);
+            saveLocal();
+            renderAll();
+            showToast("Backup .json importado!");
+          } catch (_) {
+            showToast("Arquivo .json inválido.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+      document.getElementById("btnExportCsv").addEventListener("click", exportCSV);
+
+      // Nuvem REST
+      document.getElementById("btnConnectCloud").addEventListener("click", async () => {
+        const url = normalizeSyncUrl(document.getElementById("syncUrlInput").value);
+        const room = document.getElementById("syncRoomInput").value.trim() || DEFAULT_SYNC_ROOM;
+        const auth = document.getElementById("syncAuthInput").value.trim();
+        if (!url) { updateCloudStatusBox("Informe a URL do Firebase Realtime Database.", true); return; }
+        syncCfg = { url, room, auth, enabled: true };
+        safeSet(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+        setSyncBadge("saving", "Conectando...");
+        await pullFromCloud(false);
+        renderHeaderAndKPIs();
+      });
+      document.getElementById("btnRefreshCloud").addEventListener("click", () => pullFromCloud(false));
+      document.getElementById("btnDisconnectCloud").addEventListener("click", () => {
+        syncCfg = { url: "", room: DEFAULT_SYNC_ROOM, auth: "", enabled: false };
+        safeRemove(SYNC_CFG_KEY);
+        setSyncBadge("", "Modo Link Local");
+        updateCloudStatusBox("Desconectado. O app voltou para o Modo Link Local (#d=...).", false);
+        renderHeaderAndKPIs();
+      });
+      document.getElementById("btnCopySyncSnippet").addEventListener("click", () => {
+        const u = normalizeSyncUrl(document.getElementById("syncUrlInput").value || syncCfg.url);
+        const r = document.getElementById("syncRoomInput").value.trim() || DEFAULT_SYNC_ROOM;
+        const a = document.getElementById("syncAuthInput").value.trim();
+        const snippet = `const DEFAULT_SYNC_URL = "${u}";\nconst DEFAULT_SYNC_ROOM = "${r}";\nconst DEFAULT_SYNC_AUTH = "${a}";`;
+        copyText(snippet, "Trecho copiado para colar no index.html!");
+      });
+
+      // Conflito de link #d=...
+      document.getElementById("btnLoadFromLink").addEventListener("click", () => {
+        if (!pendingLinkData) return;
+        safeSet(BACKUP_KEY, JSON.stringify(data));
+        data = pendingLinkData;
+        pendingLinkData = null;
+        saveLocal(false);
+        document.getElementById("linkConflictBanner").classList.add("hidden");
+        renderAll();
+        showToast("Dados do link carregados (backup local salvo).");
+      });
+      document.getElementById("btnKeepLocal").addEventListener("click", () => {
+        pendingLinkData = null;
+        document.getElementById("linkConflictBanner").classList.add("hidden");
+        showToast("Dados locais mantidos.");
+      });
+
+      // Confirmação
+      document.getElementById("btnCloseConfirm").addEventListener("click", closeConfirm);
+      document.getElementById("btnConfirmNo").addEventListener("click", closeConfirm);
+      document.getElementById("btnConfirmYes").addEventListener("click", () => {
+        if (typeof confirmAction === "function") confirmAction();
+        closeConfirm();
+      });
+
+      // =========================================================================
+      // INICIALIZAÇÃO
+      // =========================================================================
+      async function init() {
+        let hasLocal = false;
+        const saved = safeGet(STORAGE_KEY);
+        if (saved) {
+          try {
+            data = sanitizeData(JSON.parse(saved));
+            hasLocal = true;
+          } catch (_) {
+            data = createDefaultData();
+          }
+        }
+
+        // Checar hash #d=...
+        const match = window.location.hash.match(/#d=([^&]+)/);
+        if (match) {
+          try {
+            const decoded = await decodeTokenToState(match[1]);
+            if (decoded) {
+              if (!hasLocal || dataFingerprint(decoded) === dataFingerprint(data)) {
+                data = decoded;
+                saveLocal(false);
+              } else {
+                pendingLinkData = decoded;
+                document.getElementById("linkConflictBanner").classList.remove("hidden");
+              }
+            }
+          } catch (_) {
+            showToast("Não foi possível ler os dados do link.");
+          }
+        }
+
+        renderAll();
+
+        if (syncCfg.enabled && syncCfg.url) {
+          setSyncBadge("saving", "Sincronizando...");
+          pullFromCloud(true);
+        } else {
+          setSyncBadge("", "Modo Link Local");
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
